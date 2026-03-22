@@ -1,0 +1,32 @@
+# Port Scan Detection Rule
+# Network Reconnaissance Detection
+
+rule:
+  name: "Network Port Scan"
+  id: "SOC-003"
+  severity: "medium"
+  description: "Detect port scanning activity from single source"
+  
+detection:
+  source: "firewall.log"
+  event_type: "connection_attempt"
+  conditions:
+    - field: "source_ip"
+      unique_destinations: 10
+      time_window: "2 minutes"
+      flags: "SYN"
+  
+response:
+  immediate:
+    - "increase_monitoring"
+    - "log_all_traffic_from_source"
+  investigation:
+    - "identify_scanner_type"
+    - "check_threat_intelligence"
+  recovery:
+    - "update_firewall_rules"
+    - "normal_monitoring_after_1h"
+
+mitre:
+  technique: "T1046"
+  tactic: "Discovery"

@@ -1,0 +1,10 @@
+{
+  "threat_type": "brute_force",
+  "source_ip": "192.168.1.100",
+  "timestamp": "2026-03-22T03:10:12.792967",
+  "actions_taken": [
+    "block_ip",
+    "disable_account"
+  ],
+  "status": "contained"
+}

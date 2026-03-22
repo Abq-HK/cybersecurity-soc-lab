@@ -1,0 +1,36 @@
+# Brute Force Detection Rule
+# Google Cybersecurity - SIEM Rule Example
+
+rule:
+  name: "SSH Brute Force Attack"
+  id: "SOC-001"
+  severity: "high"
+  description: "Detect multiple failed login attempts from single IP"
+  
+detection:
+  source: "auth.log"
+  event_type: "failed_login"
+  conditions:
+    - field: "source_ip"
+      aggregation: "group_by"
+      threshold: 5
+      time_window: "5 minutes"
+  
+response:
+  immediate:
+    - "block_ip"
+    - "alert_security_team"
+  investigation:
+    - "check_account_status"
+    - "review_source_ip_reputation"
+  recovery:
+    - "reset_password"
+    - "unblock_ip_after_24h"
+
+false_positives:
+  - "Legitimate user forgot password"
+  - "Automated backup script with wrong credentials"
+
+mitre:
+  technique: "T1110"
+  tactic: "Credential Access"
